@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300&family=Poppins:wght@100;200;300;400&display=swap');
 
-
 :root{
     --dark1: #0000004d;
     --dark2: #181c20;
@@ -11,7 +10,7 @@
     --dark7: #9c9c9c;
     --dark8: #dae0e7;
     --dark9: #262a2e;
-    --red1: #902e31;
+    --red1: #ffffff;
 }
 
 *{
@@ -29,7 +28,6 @@ body{
     background: linear-gradient(var(--red1) 50%, var(--dark2) 50%);
 }
 
-
 .container{
     padding: 20px;
     box-shadow: 3px 3px 20px var(--dark1);
@@ -39,11 +37,20 @@ body{
     margin-top: 50px;
 }
 
-.container header .filterEntries{
+
+.container header{
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    position: relative;
+}
+
+.container header .filterEntries{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
 .filterEntries .entries{
@@ -61,7 +68,6 @@ body{
     cursor: pointer;
 }
 
-
 .filterEntries .entries select{
     padding: 5px 10px;
 }
@@ -76,7 +82,6 @@ body{
     margin-right: 5px;
 }
 
-
 .filter input:focus{
     border-color: var(--dark7);
 }
@@ -88,14 +93,14 @@ body{
 header .addMemberBtn button, .popup header .closeBtn, .popup footer .submitBtn{
     padding: 9px 14px;
     color: var(--dark8);
-    background: transparent;
+    background: var(--dark4);
     font-size: 16px;
     cursor: pointer;
     pointer-events: auto;
     outline: none;
     border: 1px solid var(--dark6);
-    background: var(--dark4);
     border-radius: 5px;
+    transition: 0.3s;
 }
 
 .addMemberBtn button:hover{
@@ -103,13 +108,27 @@ header .addMemberBtn button, .popup header .closeBtn, .popup footer .submitBtn{
 }
 
 
+header .logo{
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 50px;
+    width: 50px;
+    border-radius: 8px;
+    object-fit: contain;
+    margin: 10px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+
 .container table{
     border-collapse: collapse;
     text-align: left;
+    margin: 0 auto; 
+    width: 100%;
 }
 
 table .heading{
-    background: var(--dark5);
     background: transparent;
     color: var(--dark8);
 }
@@ -174,22 +193,28 @@ table td button{
     border: 1px solid var(--dark7);
 }
 
+
 .container footer{
     margin-top: 25px;
     font-size: 16px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--dark4);
+    padding: 15px 20px;
+    border-radius: 0 0 10px 10px;
 }
 
-.container footer span{
+.container footer span,
+.container footer div span {
     color: var(--dark8);
+    font-size: 14px;
 }
 
 footer .pagination{
     display: flex;
 }
-
 
 footer .pagination button{
     width: 40px;
@@ -226,7 +251,6 @@ footer .pagination button{
     background: var(--red1);
 }
 
-
 .pagination button.act:first-child{
     opacity: 1;
     pointer-events: auto;
@@ -237,15 +261,11 @@ footer .pagination button{
     pointer-events: auto;
 }
 
-
 table tr .empty{
     padding: 6px;
     background: var(--dark9);
 }
 
-
-
-/* Popup Form */
 
 .dark_bg{
     position: fixed;
@@ -260,7 +280,6 @@ table tr .empty{
     opacity: 0;
     visibility: hidden;
 }
-
 
 .popup{
     border-radius: 5px;
@@ -393,9 +412,23 @@ input::-webkit-outer-spin-button{
     display: none;
 }
 
-
 .active{
     transform: scale(1);
     opacity: 1;
     visibility: visible;
+}
+
+
+.page-logo{
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #fff;
+    padding: 5px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.4);
+    z-index: 1000;
 }
